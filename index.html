@@ -6,6 +6,7 @@
 <title>Francisco Rivadeneyra</title>
 <meta name="description" content="Francisco Rivadeneyra, economist at the Bank of Canada. Research on money, payments and technology: instant payments, digital currencies, and AI and quantum computing in finance.">
 <link rel="canonical" href="https://rivadeneyra.github.io/">
+<meta name="google-site-verification" content="gm8gj6X5WHwPsTH-fZOnu7zAAQymfmBvoNpowLYqN44">
 <meta property="og:url" content="https://rivadeneyra.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Francisco Rivadeneyra">
@@ -414,6 +415,20 @@ em { font-style: italic; }
     } catch (e) { fallback(); }
   });
 })();
+</script>
+<script>
+// Count clicks on the CV, papers and other links as GoatCounter events.
+document.addEventListener("click", function (e) {
+  var a = e.target.closest ? e.target.closest("a[href]") : null;
+  if (!a || a.getAttribute("href").charAt(0) === "#") return;
+  if (!window.goatcounter || !window.goatcounter.count) return;
+  var item = a.closest(".entry, .card");
+  var name = item && item.querySelector(".t, .ctitle");
+  var label = (a.textContent || "").trim();
+  var title = name && name !== a ? name.textContent.trim() + " · " + label : label;
+  var path = a.getAttribute("href") === "cv.pdf" ? "cv.pdf" : a.href;
+  window.goatcounter.count({ path: path, title: title.slice(0, 200), event: true });
+});
 </script>
 <script data-goatcounter="https://rivadeneyra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
